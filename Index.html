@@ -1,0 +1,358 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cartes de prix</title>
+
+    <style>
+      :root {
+        --primary: #2563eb;
+        --primary-dark: #1d4ed8;
+        --accent: #22c55e;
+        --bg: #0f172a;
+        --card-bg: #ffffff;
+        --text-main: #0f172a;
+        --text-muted: #6b7280;
+        --radius-lg: 16px;
+        --shadow-sm: 0 10px 25px rgba(15, 23, 42, 0.18);
+        --shadow-lg: 0 18px 40px rgba(15, 23, 42, 0.25);
+        --transition: 0.25s ease;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        font-family:
+          system-ui,
+          -apple-system,
+          BlinkMacSystemFont,
+          "Segoe UI",
+          sans-serif;
+        background: radial-gradient(
+          circle at top,
+          #1f2937 0,
+          #020617 60%,
+          #000 100%
+        );
+        color: #e5e7eb;
+      }
+
+      .pricing-section {
+        min-height: 100vh;
+        padding: 40px 16px 60px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: flex-start;
+        text-align: center;
+      }
+
+      .pricing-header {
+        max-width: 640px;
+        margin-bottom: 32px;
+      }
+
+      .pricing-title {
+        font-size: clamp(1.8rem, 3vw, 2.3rem);
+        margin-bottom: 8px;
+        font-weight: 700;
+      }
+
+      .pricing-subtitle {
+        font-size: 0.95rem;
+        color: #9ca3af;
+      }
+
+      .cards-container {
+        width: 100%;
+        max-width: 1100px;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 24px;
+        justify-content: center;
+      }
+
+      .card {
+        background: var(--card-bg);
+        color: var(--text-main);
+        border-radius: var(--radius-lg);
+        box-shadow: var(--shadow-sm);
+        padding: 24px 22px;
+        width: 100%;
+        max-width: 320px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        position: relative;
+        overflow: hidden;
+        transition:
+          transform var(--transition),
+          box-shadow var(--transition),
+          border-color var(--transition),
+          background var(--transition);
+        border: 1px solid rgba(148, 163, 184, 0.25);
+      }
+
+      .card::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: radial-gradient(
+          circle at top right,
+          rgba(37, 99, 235, 0.1),
+          transparent 55%
+        );
+        opacity: 0;
+        transition: opacity var(--transition);
+        pointer-events: none;
+      }
+
+      .card:hover {
+        transform: translateY(-6px) translateZ(0);
+        box-shadow: var(--shadow-lg);
+        border-color: rgba(37, 99, 235, 0.4);
+        background: #f9fafb;
+      }
+
+      .card:hover::before {
+        opacity: 1;
+      }
+
+      .card-title {
+        font-size: 1.1rem;
+        font-weight: 700;
+        margin: 0 0 6px;
+      }
+
+      .card-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        font-size: 0.7rem;
+        padding: 4px 8px;
+        border-radius: 999px;
+        background: rgba(37, 99, 235, 0.08);
+        color: var(--primary-dark);
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        margin-bottom: 12px;
+      }
+
+      .card-price-row {
+        display: flex;
+        align-items: baseline;
+        gap: 4px;
+        margin-bottom: 16px;
+      }
+
+      .card-price {
+        font-size: 1.7rem;
+        font-weight: 700;
+        color: var(--accent);
+      }
+
+      .card-price-period {
+        font-size: 0.85rem;
+        color: var(--text-muted);
+      }
+
+      .card-description {
+        font-size: 0.85rem;
+        color: var(--text-muted);
+        margin-bottom: 16px;
+      }
+
+      .card-features {
+        list-style: none;
+        padding: 0;
+        margin: 0 0 18px;
+        font-size: 0.9rem;
+      }
+
+      .card-features li {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 6px 0;
+        border-bottom: 1px solid #e5e7eb;
+        color: #4b5563;
+      }
+
+      .card-features li:last-child {
+        border-bottom: none;
+      }
+
+      .feature-icon {
+        font-size: 0.75rem;
+        color: var(--accent);
+      }
+
+      .card-btn {
+        margin-top: auto;
+        width: 100%;
+        padding: 10px 16px;
+        border: none;
+        border-radius: 999px;
+        background: var(--primary);
+        color: #ffffff;
+        font-weight: 600;
+        font-size: 0.95rem;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        box-shadow: 0 12px 20px rgba(37, 99, 235, 0.35);
+        transition:
+          background var(--transition),
+          transform var(--transition),
+          box-shadow var(--transition),
+          filter var(--transition);
+      }
+
+      .card-btn span {
+        font-size: 1rem;
+        transform: translateX(0);
+        transition: transform var(--transition);
+      }
+
+      .card-btn:hover {
+        background: var(--primary-dark);
+        transform: translateY(-1px);
+        box-shadow: 0 16px 30px rgba(37, 99, 235, 0.45);
+        filter: brightness(1.02);
+      }
+
+      .card-btn:hover span {
+        transform: translateX(2px);
+      }
+
+      .card-btn:active {
+        transform: translateY(0);
+        box-shadow: 0 8px 18px rgba(37, 99, 235, 0.3);
+      }
+
+      @media (min-width: 768px) {
+        .pricing-section {
+          padding-top: 60px;
+        }
+
+        .cards-container {
+          justify-content: center;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <section class="pricing-section">
+      <header class="pricing-header">
+        <h1 class="pricing-title">Choisissez le forfait qui vous convient</h1>
+        <p class="pricing-subtitle">
+          Des offres simples et transparentes, prêtes à évoluer avec votre
+          projet.
+        </p>
+      </header>
+
+      <!-- Conteneur dans lequel les cartes seront injectées dynamiquement -->
+      <div id="cards-container" class="cards-container"></div>
+    </section>
+
+    <script>
+      /**
+       * Composant Card(titre, prix, fonctionnalités)
+       * @param {Object} options
+       * @param {string} options.titre
+       * @param {string} options.prix
+       * @param {string} options.periode
+       * @param {string[]} options.features
+       * @param {string} [options.badge]
+       * @returns {HTMLElement}
+       */
+      function Card({ titre, prix, periode, features, badge }) {
+        const card = document.createElement("article");
+        card.className = "card";
+
+        const badgeHtml = badge ? `<div class="card-badge">${badge}</div>` : "";
+
+        const featuresHtml = features
+          .map(
+            (f) =>
+              `<li><span class="feature-icon">✓</span><span>${f}</span></li>`,
+          )
+          .join("");
+
+        card.innerHTML = `
+        <div>
+          <h2 class="card-title">${titre}</h2>
+          ${badgeHtml}
+          <div class="card-price-row">
+            <span class="card-price">${prix}</span>
+            <span class="card-price-period">${periode}</span>
+          </div>
+          <p class="card-description">
+            Accédez à l'essentiel pour bien démarrer, puis évoluez à votre rythme.
+          </p>
+          <ul class="card-features">
+            ${featuresHtml}
+          </ul>
+        </div>
+        <button class="card-btn">
+          Démarrer l'essai <span>→</span>
+        </button>
+      `;
+
+        return card;
+      }
+
+      // Données de plusieurs cartes pour l’ajout dynamique
+      const cardsData = [
+        {
+          titre: "Forfait de base",
+          prix: "9,99 $",
+          periode: "/ mois",
+          features: [
+            "1 Go de stockage",
+            "Assistance de base par email",
+            "Toutes les fonctionnalités principales",
+          ],
+          badge: "Idéal pour débuter",
+        },
+        {
+          titre: "Forfait Pro",
+          prix: "19,99 $",
+          periode: "/ mois",
+          features: [
+            "20 Go de stockage",
+            "Support prioritaire 24/7",
+            "Intégrations avancées",
+            "Rapports détaillés",
+          ],
+          badge: "Le plus populaire",
+        },
+        {
+          titre: "Forfait Entreprise",
+          prix: "49,99 $",
+          periode: "/ mois",
+          features: [
+            "Stockage illimité",
+            "Compte dédié Customer Success",
+            "SLA personnalisé",
+            "Accès API complet",
+          ],
+          badge: "Sur mesure",
+        },
+      ];
+
+      // Injection dynamique des cartes dans le DOM
+      const container = document.getElementById("cards-container");
+      cardsData.forEach((cardOptions) => {
+        container.appendChild(Card(cardOptions));
+      });
+    </script>
+  </body>
+</html>

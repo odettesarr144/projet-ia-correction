@@ -1,0 +1,5 @@
+Vous êtes un assistant de développement web. Voici un code HTML/CSS avec une carte de prix comportant des erreurs de balisage et des styles statiques. 
+1. Identifiez et corrigez toutes les erreurs.
+2. Refactorez le code pour créer un composant réutilisable nommé Card(titre, prix, fonctionnalités).
+3. Le composant doit permettre l’ajout de plusieurs cartes dynamiquement via JavaScript.
+4. Améliorez le style pour qu’il soit moderne, responsive et avec hover sur la carte et le bouton.
